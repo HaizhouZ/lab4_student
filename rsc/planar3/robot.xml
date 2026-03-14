@@ -1,0 +1,63 @@
+<mujoco model="planar3_robot">
+  <compiler angle="radian" meshdir="assets" />
+  <option timestep="0.002" gravity="0 0 -9.81" />
+  <default>
+    <joint type="hinge" axis="0 1 0" damping="0.0" />
+    <geom density="900" friction="0.8 0.05 0.01" contype="1" conaffinity="2" />
+  </default>
+  <asset>
+    <mesh name="bowl" file="bowl.stl" scale="0.001 0.001 0.001" smoothnormal="true" />
+    <mesh name="bowl_collision_piece_00" file="bowl_collision_piece_00.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bowl_collision_piece_01" file="bowl_collision_piece_01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bowl_collision_piece_02" file="bowl_collision_piece_02.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bowl_collision_piece_03" file="bowl_collision_piece_03.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bowl_collision_piece_04" file="bowl_collision_piece_04.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bowl_collision_piece_05" file="bowl_collision_piece_05.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bowl_collision_piece_06" file="bowl_collision_piece_06.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bowl_collision_piece_07" file="bowl_collision_piece_07.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+    <body name="target_mocap" mocap="true" pos="0.45 0 0.40" quat="1 0 0 0">
+      <site name="target_site" type="sphere" size="0.015" rgba="0.2 0.9 0.2 0.8" />
+      <geom type="capsule" fromto="0 0 0 0.08 0 0" size="0.003" rgba="0.95 0.2 0.2 0.9" contype="0" conaffinity="0" />
+      <geom type="capsule" fromto="0 0 0 0 0 0.08" size="0.003" rgba="0.2 0.4 0.95 0.9" contype="0" conaffinity="0" />
+    </body>
+    <body name="base" pos="0 0 0.18">
+      <geom name="base_geom" type="box" size="0.05 0.05 0.02" rgba="0.2 0.2 0.2 1" />
+      <body name="base_yaw" pos="0 0 0">
+        <inertial pos="0 0 0" mass="0.01" diaginertia="0.00001 0.00001 0.00001" />
+        <joint name="base_yaw" axis="0 0 1" range="-3.14 3.14" />
+        <body name="link1" pos="0 0 0" quat="0.707 0.0 0.707 0">
+          <inertial pos="0.175 0 0" mass="1" diaginertia="0.0002 0.0104 0.0104" />
+          <joint name="joint1" range="-1.5 2.0" axis="0 -1 0"/>
+          <geom name="link1_geom" type="capsule" fromto="0 0 0 0.35 0 0" size="0.02" rgba="0.6 0.6 0.6 1" />
+          <body name="link2" pos="0.35 0 0">
+            <inertial pos="0.15 0 0" mass="1" diaginertia="0.000162 0.00756 0.00756" />
+            <joint name="joint2" range="0 3.14" axis="0 -1 0"/>
+            <geom name="link2_geom" type="capsule" fromto="0 0 0 0.30 0 0" size="0.018" rgba="0.55 0.55 0.75 1" />
+            <body name="ee_link" pos="0.30 0 0">
+              <inertial pos="0.06 0 0" mass="1" diaginertia="0.000667 0.001333 0.001733" />
+              <joint name="joint3" range="-2.9 1.5" axis="0 -1 0"/>
+              <geom name="bowl_visual" type="mesh" mesh="bowl" pos="0.08 0 0" rgba="0.75 0.35 0.2 1" contype="0" conaffinity="0" />
+              <site name="ee_site" pos="0.04 0 0" size="0.012" type="sphere" rgba="0.2 0.4 1 0.8" />
+              <geom name="bowl_collision_piece_00" type="mesh" mesh="bowl_collision_piece_00" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+              <geom name="bowl_collision_piece_01" type="mesh" mesh="bowl_collision_piece_01" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+              <geom name="bowl_collision_piece_02" type="mesh" mesh="bowl_collision_piece_02" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+              <geom name="bowl_collision_piece_03" type="mesh" mesh="bowl_collision_piece_03" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+              <geom name="bowl_collision_piece_04" type="mesh" mesh="bowl_collision_piece_04" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+              <geom name="bowl_collision_piece_05" type="mesh" mesh="bowl_collision_piece_05" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+              <geom name="bowl_collision_piece_06" type="mesh" mesh="bowl_collision_piece_06" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+              <geom name="bowl_collision_piece_07" type="mesh" mesh="bowl_collision_piece_07" pos="0.08 0 0" rgba="0.75 0.35 0.2 0" contype="4" conaffinity="2" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="joint1" joint="joint1" ctrllimited="true" ctrlrange="-40 40" />
+    <motor name="joint2" joint="joint2" ctrllimited="true" ctrlrange="-40 40" />
+    <motor name="joint3" joint="joint3" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="base_yaw" joint="base_yaw" ctrllimited="true" ctrlrange="-25 25" />
+  </actuator>
+</mujoco>

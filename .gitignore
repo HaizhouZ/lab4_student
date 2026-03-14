@@ -1,0 +1,16 @@
+__pycache__
+*.egg-info
+dist
+build
+*.egg
+*.pyc
+*.pyo
+*.pyd
+__pycache__
+*.so
+*.dylib
+*.dll
+*.log
+*.pytest_cache
+*.venv
+MUJOCO_LOG.TXT
